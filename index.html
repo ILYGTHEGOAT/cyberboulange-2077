@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberBoulange 2077 | Le Web3 de la Levure</title>
+    <meta name="description" content="Knead-to-Earn, CroissantCoins, et transactions croustillantes. Découvrez la première boulangerie décentralisée sur la blockchain de la levure.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sound Wave Ambient Visualizer & Audio Toggle -->
+    <div class="audio-control-container">
+        <button id="mute-btn" class="glow-btn-icon" aria-label="Couper/Activer le son">
+            <span class="sound-wave">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+
+    <!-- Stars & Cyberpunk Grid Background -->
+    <div class="cyber-grid"></div>
+    <div class="neon-glow-orbs">
+        <div class="orb orb-orange"></div>
+        <div class="orb orb-cyan"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <div class="logo-glow"></div>
+            <i class="fas fa-croissant neon-logo-icon"></i>
+            <span class="brand-text">CYBER<span class="gradient-text">BOULANGE</span> 2077</span>
+        </div>
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="miner" id="tab-miner-btn">
+                <i class="fas fa-hammer"></i> Le Fournil Mineur
+            </button>
+            <button class="tab-btn" data-tab="market" id="tab-market-btn">
+                <i class="fas fa-chart-line"></i> La Bourse de la Mie
+            </button>
+            <button class="tab-btn" data-tab="excuses" id="tab-excuses-btn">
+                <i class="fas fa-robot"></i> Fournil-GPT
+            </button>
+            <button class="tab-btn" data-tab="store" id="tab-store-btn">
+                <i class="fas fa-shopping-cart"></i> Boutique Web3
+            </button>
+        </nav>
+        <div class="wallet-status">
+            <div class="wallet-dot animate-pulse"></div>
+            <span id="wallet-address">0xMie...777F</span>
+            <span class="wallet-balance"><span id="header-balance">0.00</span> $BAG</span>
+        </div>
+    </header>
+
+    <main class="content-container">
+        <!-- TAB 1: MINER -->
+        <section id="miner" class="tab-content active-content">
+            <div class="grid-layout-miner">
+                <!-- Left: Clicker Area -->
+                <div class="card clicker-card">
+                    <div class="card-header">
+                        <h2>KNEAD-TO-EARN (PREUVE DE PÉTRISSAGE)</h2>
+                        <p class="subtitle">Cliquez pour générer de la levure et miner des BaguetteCoins ($BAG)</p>
+                    </div>
+                    <div class="clicker-wrapper">
+                        <div class="energy-bar-container">
+                            <span class="energy-label">Vitesse de fermentation</span>
+                            <div class="energy-track">
+                                <div class="energy-fill" id="fermentation-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="mining-target-container">
+                            <div class="baguette-glow"></div>
+                            <!-- SVG Baguette that bends/pulses when clicked -->
+                            <svg class="baguette-svg" id="baguette-trigger" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="baguetteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#ffb703" />
+                                        <stop offset="50%" stop-color="#fb8500" />
+                                        <stop offset="100%" stop-color="#8b4f00" />
+                                    </linearGradient>
+                                    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="8" result="blur" />
+                                        <feMerge>
+                                            <feMergeNode in="blur" />
+                                            <feMergeNode in="SourceGraphic" />
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+                                <g id="baguette-shape">
+                                    <!-- Futuristic Neon Baguette -->
+                                    <path d="M 20,50 C 30,35 60,30 100,30 C 140,30 170,35 180,50 C 170,65 140,70 100,70 C 60,70 30,65 20,50 Z" 
+                                          fill="url(#baguetteGrad)" filter="url(#neonGlow)" />
+                                    <!-- Neon stripes representing bakery scores -->
+                                    <path d="M 50,38 L 65,62 M 90,34 L 105,66 M 130,36 L 145,64" 
+                                          stroke="#ffeedd" stroke-width="4" stroke-linecap="round" opacity="0.8" filter="url(#neonGlow)"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="statistics-row">
+                            <div class="stat-box">
+                                <span class="stat-title">Levure Active</span>
+                                <span class="stat-value" id="yeast-count">0 g</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-title">Taux de Poussée</span>
+                                <span class="stat-value text-gold" id="yeast-per-second">+0 g/s</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-title">Solde $BAG</span>
+                                <span class="stat-value text-cyan" id="bag-balance">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Upgrades Area -->
+                <div class="card upgrades-card">
+                    <div class="card-header">
+                        <h2>MODULES D'OPTIMISATION DU FOURNIL</h2>
+                        <p class="subtitle">Augmentez votre rendement en levure quantique</p>
+                    </div>
+                    <div class="upgrades-list">
+                        <!-- Upgrade 1 -->
+                        <div class="upgrade-item" id="up-apprenti">
+                            <div class="upgrade-icon"><i class="fas fa-user-ninja"></i></div>
+                            <div class="upgrade-info">
+                                <span class="upgrade-name">Apprenti Cyborg (Mitron-AI)</span>
+                                <span class="upgrade-effect">Pétrit à votre place (+1 g/s de levure)</span>
+                                <span class="upgrade-cost" id="up-apprenti-cost">15 $BAG</span>
+                            </div>
+                            <button class="buy-btn" onclick="buyUpgrade('apprenti')">INSTALLER</button>
+                        </div>
+                        <!-- Upgrade 2 -->
+                        <div class="upgrade-item" id="up-levvain">
+                            <div class="upgrade-icon"><i class="fas fa-atom"></i></div>
+                            <div class="upgrade-info">
+                                <span class="upgrade-name">Levain Radioactif</span>
+                                <span class="upgrade-effect">Double l'efficacité des clics (+2 g/clic)</span>
+                                <span class="upgrade-cost" id="up-levvain-cost">80 $BAG</span>
+                            </div>
+                            <button class="buy-btn" onclick="buyUpgrade('levvain')">AMÉLIORER</button>
+                        </div>
+                        <!-- Upgrade 3 -->
+                        <div class="upgrade-item" id="up-four">
+                            <div class="upgrade-icon"><i class="fas fa-fire-alt"></i></div>
+                            <div class="upgrade-info">
+                                <span class="upgrade-name">Four à Fusion de Croûte</span>
+                                <span class="upgrade-effect">Fermentation nucléaire (+15 g/s)</span>
+                                <span class="upgrade-cost" id="up-four-cost">250 $BAG</span>
+                            </div>
+                            <button class="buy-btn" onclick="buyUpgrade('four')">UPGRADER</button>
+                        </div>
+                        <!-- Upgrade 4 -->
+                        <div class="upgrade-item" id="up-nano">
+                            <div class="upgrade-icon"><i class="fas fa-dna"></i></div>
+                            <div class="upgrade-info">
+                                <span class="upgrade-name">Nanobots Boulangers</span>
+                                <span class="upgrade-effect">Kneading moléculaire auto (+100 g/s)</span>
+                                <span class="upgrade-cost" id="up-nano-cost">1200 $BAG</span>
+                            </div>
+                            <button class="buy-btn" onclick="buyUpgrade('nano')">INJECTER</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: MARKET -->
+        <section id="market" class="tab-content">
+            <div class="grid-layout-market">
+                <!-- Market Chart -->
+                <div class="card market-chart-card">
+                    <div class="card-header flex-header">
+                        <div>
+                            <h2>LA BOURSE DE LA MIE (INDEX)</h2>
+                            <p class="subtitle">Cours en temps réel des denrées de boulange décentralisées</p>
+                        </div>
+                        <div class="market-select">
+                            <button class="market-selector active" id="sel-bag" onclick="switchChart('BAG')">$BAG</button>
+                            <button class="market-selector" id="sel-cro" onclick="switchChart('CRO')">$CRO (Croissant)</button>
+                            <button class="market-selector" id="sel-cho" onclick="switchChart('CHO')">$CHO (Chocolatine)</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                    <div class="market-ticker-stats">
+                        <div class="ticker-box">
+                            <span class="ticker-lbl">Volume (24h)</span>
+                            <span class="ticker-val">14,204 T. de Farine</span>
+                        </div>
+                        <div class="ticker-box">
+                            <span class="ticker-lbl">All-Time High</span>
+                            <span class="ticker-val text-gold">4.20 $BAG/g</span>
+                        </div>
+                        <div class="ticker-box">
+                            <span class="ticker-lbl">Staking Yield (APR)</span>
+                            <span class="ticker-val text-green">89.2% de brioche</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Side: Pain au Chocolat vs Chocolatine debate war -->
+                <div class="card debate-card">
+                    <div class="card-header">
+                        <h2>DEBATE WAR LOCKER (LE GRAND CONFLIT)</h2>
+                        <p class="subtitle">Verrouillez vos fonds pour soutenir le vrai nom de la viennoiserie</p>
+                    </div>
+                    <div class="debate-container">
+                        <div class="debate-stats">
+                            <div class="team team-pac">
+                                <span class="team-title">Pain au Chocolat</span>
+                                <span class="team-percentage" id="pac-percent">52%</span>
+                                <div class="bar-container"><div class="bar-fill" id="pac-bar" style="width: 52%"></div></div>
+                                <span class="team-votes" id="pac-votes">12,501,402 $BAG</span>
+                            </div>
+                            <div class="team team-choc">
+                                <span class="team-title">Chocolatine</span>
+                                <span class="team-percentage" id="choc-percent">48%</span>
+                                <div class="bar-container"><div class="bar-fill" id="choc-bar" style="width: 48%"></div></div>
+                                <span class="team-votes" id="choc-votes">11,540,891 $BAG</span>
+                            </div>
+                        </div>
+                        <div class="debate-actions">
+                            <button class="glow-btn btn-pac" onclick="voteDebate('pac')">Voter PAC (+10 $BAG)</button>
+                            <button class="glow-btn btn-choc" onclick="voteDebate('choc')">Voter Chocolatine (+10 $BAG)</button>
+                        </div>
+                        <div class="debate-warning alert alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Attention : Voter Chocolatine applique un malus de taxe de 15% sur vos pétrissages en zone Sud-Ouest !</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: EXCUSES / CHATBOT -->
+        <section id="excuses" class="tab-content">
+            <div class="card chatbot-card">
+                <div class="card-header flex-header">
+                    <div>
+                        <h2>FOURNIL-GPT v0.9 (EXCUSE GENERATOR)</h2>
+                        <p class="subtitle">Générez des excuses de boulanger assistées par l'Intelligence Artificielle en cas de pain cramé ou de livraison en retard</p>
+                    </div>
+                    <button class="glow-btn" id="generate-excuse-btn">
+                        <i class="fas fa-magic"></i> GÉNERER UNE EXCUSE
+                    </button>
+                </div>
+                <div class="chat-display" id="chat-display">
+                    <div class="chat-message system">
+                        <div class="message-meta">[Système] Fournil-GPT initialisé. Prêt à duper les clients.</div>
+                        <div class="message-body">Bonjour artisan du code et de la mie. Si vos croissants ressemblent à des parpaings ou si vous êtes en retard pour la fournée de 6h, sélectionnez un thème ci-dessous et cliquez sur "Générer une Excuse" pour sauver votre e-réputation.</div>
+                    </div>
+                </div>
+                <div class="chat-controls">
+                    <div class="option-selectors">
+                        <span class="selector-label">Nature du drame :</span>
+                        <div class="btn-group" id="excuse-category-group">
+                            <button class="sub-btn active" data-category="retard">Retard de Fournée</button>
+                            <button class="sub-btn" data-category="brulé">Pain Cramé / Trop dur</button>
+                            <button class="sub-btn" data-category="technique">Bug de Smart Contract / Four</button>
+                            <button class="sub-btn" data-category="absurde">Raison Cosmique</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: STORE -->
+        <section id="store" class="tab-content">
+            <div class="card store-card">
+                <div class="card-header">
+                    <h2>COMMANDE WEB3 EN DIRECT DE LA MIE</h2>
+                    <p class="subtitle">Échangez vos $BAG minés contre de réelles viennoiseries croustillantes de notre blockchain locale</p>
+                </div>
+                <div class="store-grid">
+                    <!-- Item 1 -->
+                    <div class="store-item">
+                        <div class="store-item-image-holder">
+                            <i class="fas fa-bread-slice store-item-icon color-gold"></i>
+                        </div>
+                        <div class="store-item-details">
+                            <h3>Baguette Laser Légendaire</h3>
+                            <p class="store-item-desc">Une baguette tellement croustillante qu'elle émet sa propre lumière néon. Durée de conservation : infinie.</p>
+                            <div class="store-item-price">50.00 $BAG</div>
+                        </div>
+                        <button class="glow-btn btn-buy-store" onclick="purchaseStoreItem('Baguette Laser', 50)">Commander</button>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="store-item">
+                        <div class="store-item-image-holder">
+                            <i class="fas fa-stroopwafel store-item-icon color-orange"></i>
+                        </div>
+                        <div class="store-item-details">
+                            <h3>Croissant Quantique</h3>
+                            <p class="store-item-desc">Existe simultanément sous forme solide et sous forme de beurre fondu dans la bouche. Sans matières grasses radioactives.</p>
+                            <div class="store-item-price">120.00 $BAG</div>
+                        </div>
+                        <button class="glow-btn btn-buy-store" onclick="purchaseStoreItem('Croissant Quantique', 120)">Commander</button>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="store-item">
+                        <div class="store-item-image-holder">
+                            <i class="fas fa-birthday-cake store-item-icon color-pink"></i>
+                        </div>
+                        <div class="store-item-details">
+                            <h3>Saint-Honoré NFT</h3>
+                            <p class="store-item-desc">Gâteau d'exception sécurisé sur la blockchain. Chaque chou à la crème est minté individuellement sur Ethereum.</p>
+                            <div class="store-item-price">500.00 $BAG</div>
+                        </div>
+                        <button class="glow-btn btn-buy-store" onclick="purchaseStoreItem('Saint-Honoré NFT', 500)">Commander</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SECRET TERMINAL / CONSOLE EASTER EGG -->
+    <footer class="footer-terminal-container">
+        <div class="terminal-bar" id="terminal-toggle">
+            <span class="terminal-title"><i class="fas fa-terminal"></i> CONSOLE DU BOULANGER v1.07 - Tapez /help ou cliquez pour ouvrir</span>
+            <span class="terminal-chevron"><i class="fas fa-chevron-up" id="term-chevron"></i></span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+            <div class="terminal-output" id="terminal-output">
+                <div>CYBERBOULANGE OS v1.0.7 (c) 2077 LevureCorp.</div>
+                <div>Tapez <span class="text-green">/help</span> pour lister les protocoles secrets disponibles.</div>
+            </div>
+            <div class="terminal-input-row">
+                <span class="terminal-prompt">></span>
+                <input type="text" id="terminal-input" placeholder="Entrez un protocole (/cheat, /chocolatine, /grill, /petrir)..." autocomplete="off">
+            </div>
+        </div>
+    </footer>
+
+    <!-- TRANSACTION MODAL SIMULATION -->
+    <div class="modal-backdrop" id="tx-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-link animate-spin text-cyan"></i> SIGNATURE DU SMART CONTRACT</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tx-progress">
+                    <div class="tx-step completed">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Génération de la transaction croustillante...</span>
+                    </div>
+                    <div class="tx-step processing" id="step-mining">
+                        <i class="fas fa-circle-notch fa-spin"></i>
+                        <span>Validation par le consensus de la farine (Proof of Bread)...</span>
+                    </div>
+                    <div class="tx-step" id="step-done">
+                        <i class="fas fa-clock"></i>
+                        <span>Finalisation sur la blockchain de la levure...</span>
+                    </div>
+                </div>
+                <div class="tx-receipt" id="tx-receipt" style="display: none;">
+                    <div class="receipt-row">
+                        <span>Transaction Hash:</span>
+                        <span class="receipt-value" id="tx-hash">0xPainAuChoc...</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Gas Fees:</span>
+                        <span class="receipt-value text-gold">4.02 Grains de Sésame</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Status:</span>
+                        <span class="receipt-value text-green">CRUSTY & SECURED</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="glow-btn btn-secondary" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script dependencies -->
+    <!-- Custom JS logic -->
+    <script src="app.js"></script>
+</body>
+</html>

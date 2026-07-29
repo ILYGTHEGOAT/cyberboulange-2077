@@ -1,0 +1,6 @@
+Application pour boulangerie 
+Gestion des commandes (Facture)
+Gestion de la production (Matiere premiere Quantite(entree utilisation perte )
+Gestion de vente produit de boulangerie 
+Gestion de stock boulangerie
+Cahier de charge 
